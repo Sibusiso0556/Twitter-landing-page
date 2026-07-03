@@ -1,0 +1,630 @@
+/* ══════════════════════════════════════════
+   RESET & BASE
+══════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 15px; }
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #000;
+  color: #e7e9ea;
+  min-height: 100vh;
+}
+a { text-decoration: none; color: inherit; }
+img { display: block; }
+
+/* ══════════════════════════════════════════
+   LAYOUT
+══════════════════════════════════════════ */
+.layout {
+  display: flex;
+  justify-content: center;
+  max-width: 1280px;
+  margin: 0 auto;
+  min-height: 100vh;
+}
+
+/* ══════════════════════════════════════════
+   SIDEBAR  (fixed 275px, never scrolls)
+══════════════════════════════════════════ */
+.sidebar {
+  width: 275px;
+  flex-shrink: 0;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 0 12px;
+  overflow: hidden;
+}
+
+/* Twitter logo */
+.sidebar-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  margin: 4px 0 4px 4px;
+  cursor: pointer;
+  transition: background .15s;
+  color: #e7e9ea;
+}
+.sidebar-logo:hover { background: #1d1f23; }
+.sidebar-logo svg { width: 28px; height: 28px; fill: currentColor; }
+
+/* Nav items */
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 12px;
+  border-radius: 9999px;
+  font-size: 20px;
+  font-weight: 400;
+  color: #e7e9ea;
+  cursor: pointer;
+  transition: background .15s;
+  white-space: nowrap;
+}
+.nav-item:hover { background: #1d1f23; }
+.nav-item.active { font-weight: 700; }
+.nav-item svg { width: 26px; height: 26px; flex-shrink: 0; }
+.nav-item .label { font-size: 20px; }
+
+/* Notification badge */
+.notif-badge {
+  background: #1d9bf0;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: 9999px;
+  padding: 1px 6px;
+  min-width: 20px;
+  text-align: center;
+}
+
+/* Tweet button */
+.tweet-btn {
+  display: block;
+  background: #1d9bf0;
+  color: #fff;
+  border-radius: 9999px;
+  padding: 16px;
+  font-size: 17px;
+  font-weight: 700;
+  text-align: center;
+  cursor: pointer;
+  margin: 16px 4px;
+  transition: background .15s;
+  border: none;
+  width: calc(100% - 8px);
+}
+.tweet-btn:hover { background: #1a8cd8; }
+
+/* Profile actions at bottom of sidebar */
+.profile-actions {
+  margin-top: auto;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 9999px;
+  cursor: pointer;
+  transition: background .15s;
+}
+.profile-actions:hover { background: #1d1f23; }
+.profile-actions .avi {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+.profile-actions .pa-text { flex: 1; min-width: 0; }
+.profile-actions .pa-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: #e7e9ea;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.profile-actions .pa-handle {
+  font-size: 13px;
+  color: #71767b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.profile-actions .pa-dots { color: #71767b; font-size: 18px; }
+
+/* ══════════════════════════════════════════
+   MAIN COLUMN  (scrollable feed)
+══════════════════════════════════════════ */
+.main {
+  flex: 1;
+  max-width: 600px;
+  border-left: 1px solid #2f3336;
+  border-right: 1px solid #2f3336;
+  min-height: 100vh;
+}
+
+/* Sticky title + tabs */
+.main-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid #2f3336;
+}
+.main-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px 0;
+}
+.main-title-row h1 { font-size: 20px; font-weight: 700; }
+.sparkle-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #1d9bf0;
+  transition: background .15s;
+}
+.sparkle-btn:hover { background: #1d1f23; }
+.sparkle-btn svg { width: 20px; height: 20px; }
+
+/* ============================================================
+   CUSTOM FEATURE 1 — NO CURSOR (coded without AI assistance)
+============================================================ */
+.tabs { display: flex; }
+.tab-label {
+  flex: 1;
+  text-align: center;
+  padding: 16px 0;
+  font-size: 15px;
+  font-weight: 500;
+  color: #71767b;
+  cursor: pointer;
+  position: relative;
+  transition: background .15s;
+}
+.tab-label:hover { background: rgba(255, 255, 255, .03); }
+#tab-fy:checked ~ .layout .main .tab-label[for="tab-fy"],
+#tab-fl:checked ~ .layout .main .tab-label[for="tab-fl"] {
+  font-weight: 700;
+  color: #e7e9ea;
+}
+#tab-fy:checked ~ .layout .main .tab-label[for="tab-fy"]::after,
+#tab-fl:checked ~ .layout .main .tab-label[for="tab-fl"]::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 56px;
+  height: 4px;
+  background: #1d9bf0;
+  border-radius: 9999px;
+}
+
+/* ── COMPOSE / TWEET BOX ── */
+.compose {
+  display: flex;
+  gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid #2f3336;
+}
+.compose .avi {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+.compose-body { flex: 1; }
+.compose-input {
+  width: 100%;
+  background: none;
+  border: none;
+  outline: none;
+  color: #e7e9ea;
+  font-size: 20px;
+  font-family: inherit;
+  resize: none;
+  line-height: 1.4;
+  min-height: 52px;
+  max-height: 180px;
+}
+.compose-input::placeholder { color: #3d4145; }
+.compose-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 10px;
+  border-top: 1px solid #2f3336;
+  margin-top: 8px;
+}
+.toolbar-icons { display: flex; gap: 2px; }
+.t-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #1d9bf0;
+  cursor: pointer;
+  transition: background .15s;
+}
+.t-icon:hover { background: rgba(29, 155, 240, .1); }
+.t-icon svg { width: 20px; height: 20px; }
+.tweet-post-btn {
+  background: #1d9bf0;
+  color: #fff;
+  border-radius: 9999px;
+  padding: 8px 18px;
+  font-size: 15px;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  transition: background .15s;
+  opacity: .5;
+}
+.tweet-post-btn:hover { background: #1a8cd8; }
+
+/* ── "Show 1 Tweet" banner ── */
+.show-tweet-banner {
+  text-align: center;
+  padding: 14px;
+  color: #1d9bf0;
+  font-size: 15px;
+  border-bottom: 1px solid #2f3336;
+  cursor: pointer;
+  transition: background .15s;
+}
+.show-tweet-banner:hover { background: rgba(255, 255, 255, .03); }
+
+/* ── TWEET CARD ── */
+.tweet {
+  display: flex;
+  gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid #2f3336;
+  cursor: pointer;
+  transition: background .15s;
+}
+.tweet:hover { background: rgba(255, 255, 255, .03); }
+.tweet .avi {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+.tweet-col { flex: 1; min-width: 0; }
+
+/* Context row (e.g. "Ethereum cryptocurrency · See more") */
+.tweet-ctx {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: #71767b;
+  margin-bottom: 2px;
+}
+.tweet-ctx svg { width: 14px; height: 14px; }
+.tweet-ctx a { color: #1d9bf0; }
+
+.tweet-meta {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.tw-name { font-size: 15px; font-weight: 700; color: #e7e9ea; }
+.tw-name:hover { text-decoration: underline; }
+.tw-verified { width: 18px; height: 18px; fill: #1d9bf0; flex-shrink: 0; }
+.tw-handle,
+.tw-time { font-size: 15px; color: #71767b; }
+.tw-dot { color: #71767b; }
+.tw-more {
+  margin-left: auto;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #71767b;
+  cursor: pointer;
+  transition: background .15s, color .15s;
+  flex-shrink: 0;
+}
+.tw-more:hover { background: rgba(29, 155, 240, .1); color: #1d9bf0; }
+.tw-more svg { width: 18px; height: 18px; fill: currentColor; }
+
+.tweet-text {
+  font-size: 15px;
+  color: #e7e9ea;
+  line-height: 1.5;
+  margin-top: 4px;
+  word-break: break-word;
+}
+.tweet-text a { color: #1d9bf0; }
+.tweet-text a:hover { text-decoration: underline; }
+
+/* ============================================================
+   CUSTOM FEATURE 2 — WITH CURSOR (AI-assisted)
+============================================================ */
+.act-check { display: none; }
+.tweet-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 10px;
+  max-width: 420px;
+}
+.act-btn {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  color: #71767b;
+  border-radius: 9999px;
+  padding: 6px 8px;
+  cursor: pointer;
+  transition: color .15s, background .15s;
+  user-select: none;
+}
+.act-btn svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+/* Hover states */
+.act-btn.reply:hover { color: #1d9bf0; background: rgba(29, 155, 240, .1); }
+.act-btn.rt:hover    { color: #00ba7c; background: rgba(0, 186, 124, .1); }
+.act-btn.like:hover  { color: #f91880; background: rgba(249, 24, 128, .1); }
+.act-btn.share:hover { color: #1d9bf0; background: rgba(29, 155, 240, .1); }
+
+/* Checked / active states */
+.like-cb:checked + .act-btn.like          { color: #f91880; }
+.like-cb:checked + .act-btn.like svg      { fill: #f91880; }
+.rt-cb:checked   + .act-btn.rt            { color: #00ba7c; }
+.bm-cb:checked   + .act-btn.bm            { color: #1d9bf0; }
+.bm-cb:checked   + .act-btn.bm svg        { fill: #1d9bf0; }
+
+/* "Show this thread" link */
+.show-thread {
+  color: #1d9bf0;
+  font-size: 15px;
+  margin-top: 8px;
+  cursor: pointer;
+}
+.show-thread:hover { text-decoration: underline; }
+
+/* ══════════════════════════════════════════
+   RIGHT WIDGETS SIDEBAR
+══════════════════════════════════════════ */
+.widgets {
+  width: 350px;
+  flex-shrink: 0;
+  padding: 0 16px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.widgets::-webkit-scrollbar { display: none; }
+
+/* Search bar */
+.search-wrap {
+  position: sticky;
+  top: 0;
+  background: #000;
+  padding: 8px 0 12px;
+  z-index: 5;
+}
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #202327;
+  border-radius: 9999px;
+  padding: 0 16px;
+  height: 44px;
+  border: 1px solid transparent;
+  transition: border-color .15s, background .15s;
+}
+.search-box:focus-within { background: #000; border-color: #1d9bf0; }
+.search-box svg { width: 18px; height: 18px; color: #71767b; flex-shrink: 0; }
+.search-box input {
+  border: none;
+  outline: none;
+  background: none;
+  font-size: 15px;
+  color: #e7e9ea;
+  flex: 1;
+  font-family: inherit;
+}
+.search-box input::placeholder { color: #71767b; }
+
+/* Widget cards */
+.w-card {
+  background: #16181c;
+  border-radius: 16px;
+  margin-bottom: 16px;
+  overflow: hidden;
+}
+.w-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px 4px;
+}
+.w-card-head h2 { font-size: 20px; font-weight: 800; color: #e7e9ea; }
+.w-gear {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #71767b;
+  transition: background .15s;
+}
+.w-gear:hover { background: #1d1f23; }
+.w-gear svg { width: 18px; height: 18px; }
+
+/* Trend rows */
+.trend-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 10px 16px;
+  cursor: pointer;
+  transition: background .15s;
+}
+.trend-row:hover { background: #1d1f23; }
+.trend-info { flex: 1; }
+.trend-loc   { font-size: 13px; color: #71767b; }
+.trend-name  { font-size: 15px; font-weight: 700; color: #e7e9ea; margin: 2px 0; }
+.trend-count { font-size: 13px; color: #71767b; }
+.trend-more {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #71767b;
+  transition: background .15s;
+  flex-shrink: 0;
+}
+.trend-more:hover { background: #1d1f23; color: #1d9bf0; }
+.trend-more svg { width: 18px; height: 18px; }
+
+.w-show-more {
+  display: block;
+  padding: 14px 16px;
+  color: #1d9bf0;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background .15s;
+}
+.w-show-more:hover { background: #1d1f23; }
+
+/* Who to follow */
+.follow-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  cursor: pointer;
+  transition: background .15s;
+}
+.follow-row:hover { background: #1d1f23; }
+.follow-row .avi {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+.follow-info { flex: 1; min-width: 0; }
+.follow-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: #e7e9ea;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.follow-handle { font-size: 13px; color: #71767b; }
+
+/* ============================================================
+   CUSTOM FEATURE 3 — WITH CURSOR (AI-assisted)
+============================================================ */
+.follow-cb { display: none; }
+.follow-label {
+  flex-shrink: 0;
+  border: 1px solid #e7e9ea;
+  background: transparent;
+  color: #e7e9ea;
+  border-radius: 9999px;
+  padding: 6px 16px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all .15s;
+}
+.follow-label:hover { background: rgba(231, 233, 234, .1); }
+.follow-cb:checked ~ .follow-row .follow-label {
+  background: #e7e9ea;
+  color: #000;
+  border-color: #e7e9ea;
+}
+.follow-cb:checked ~ .follow-row .follow-label::after { content: 'ing'; }
+
+/* Footer */
+.w-footer {
+  font-size: 13px;
+  color: #71767b;
+  line-height: 1.9;
+  padding: 4px 0 16px;
+}
+.w-footer a { color: #71767b; text-decoration: none; margin-right: 10px; }
+.w-footer a:hover { text-decoration: underline; }
+
+/* Messages tab */
+.messages-tab {
+  background: #1d9bf0;
+  color: #fff;
+  border-radius: 9999px;
+  padding: 16px 28px;
+  font-size: 17px;
+  font-weight: 700;
+  text-align: center;
+  cursor: pointer;
+  margin-top: 4px;
+  transition: background .15s;
+}
+.messages-tab:hover { background: #1a8cd8; }
+
+/* ══════════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════════ */
+@media (max-width: 1200px) {
+  .widgets { display: none; }
+}
+@media (max-width: 700px) {
+  .sidebar { width: 68px; padding: 0 4px; }
+  .nav-item .label { display: none; }
+  .nav-item { justify-content: center; gap: 0; }
+  .tweet-btn {
+    width: 46px;
+    height: 46px;
+    padding: 0;
+    border-radius: 50%;
+    font-size: 0;
+  }
+  .tweet-btn::after { content: '✦'; font-size: 22px; }
+  .profile-actions .pa-text,
+  .profile-actions .pa-dots { display: none; }
+  .profile-actions { justify-content: center; }
+  .notif-badge { display: none; }
+}
+@media (min-width: 1800px) {
+  .sidebar  { width: 320px; }
+  .widgets  { width: 400px; }
+}

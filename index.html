@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Twitter / Home</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ============================================================
+       CUSTOM FEATURE 1 — NO CURSOR (coded without AI assistance)
+  ============================================================ -->
+  <input type="radio" name="tabs" id="tab-fy" style="display:none" checked>
+  <input type="radio" name="tabs" id="tab-fl" style="display:none">
+
+  <div class="layout">
+
+    <!-- ════════════════════════
+         LEFT SIDEBAR
+    ════════════════════════ -->
+    <nav class="sidebar">
+
+      <!-- Twitter logo -->
+      <div class="sidebar-logo">
+        <svg viewBox="0 0 24 24" aria-label="Twitter">
+          <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.766l7.73-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+        </svg>
+      </div>
+
+      <!-- Nav items: Home, Explore, Notifications, Messages, Bookmarks, Lists, Profile, More -->
+      <a class="nav-item active" href="#">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 1.696L.622 8.807l1.06 1.696L3 9.679V19.5C3 20.881 4.119 22 5.5 22h13c1.381 0 2.5-1.119 2.5-2.5V9.679l1.318.824 1.06-1.696L12 1.696z"/>
+        </svg>
+        <span class="label">Home</span>
+      </a>
+
+      <a class="nav-item" href="#">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <circle cx="11" cy="11" r="8"/>
+          <path d="m21 21-4.35-4.35"/>
+        </svg>
+        <span class="label">Explore</span>
+      </a>
+
+      <a class="nav-item" href="#">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+          <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+        </svg>
+        <span class="label">Notifications</span>
+        <span class="notif-badge">12</span>
+      </a>
+
+      <a class="nav-item" href="#">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+        </svg>
+        <span class="label">Messages</span>
+      </a>
+
+      <a class="nav-item" href="#">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/>
+        </svg>
+        <span class="label">Bookmarks</span>
+      </a>
+
+      <a class="nav-item" href="#">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="8"  y1="6"  x2="21" y2="6"/>
+          <line x1="8"  y1="12" x2="21" y2="12"/>
+          <line x1="8"  y1="18" x2="21" y2="18"/>
+          <line x1="3"  y1="6"  x2="3.01" y2="6"/>
+          <line x1="3"  y1="12" x2="3.01" y2="12"/>
+          <line x1="3"  y1="18" x2="3.01" y2="18"/>
+        </svg>
+        <span class="label">Lists</span>
+      </a>
+
+      <a class="nav-item" href="#">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+          <circle cx="12" cy="7" r="4"/>
+        </svg>
+        <span class="label">Profile</span>
+      </a>
+
+      <a class="nav-item" href="#">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="1"/>
+          <circle cx="19" cy="12" r="1"/>
+          <circle cx="5"  cy="12" r="1"/>
+        </svg>
+        <span class="label">More</span>
+      </a>
+
+      <!-- Tweet button -->
+      <button class="tweet-btn">Tweet</button>
+
+      <!-- Profile-actions — must be at the foot of the sidebar -->
+      <!-- Profile image loaded from assets/profile.png as downloaded by user -->
+      <div class="profile-actions">
+        <img class="avi" src="assets/profile.png" alt="Sibusiso Malokotsa">
+        <div class="pa-text">
+          <div class="pa-name">Sibusiso Malokotsa</div>
+          <div class="pa-handle">@sibusiso_m</div>
+        </div>
+        <span class="pa-dots">···</span>
+      </div>
+
+    </nav>
+
+    <!-- ════════════════════════
+         MAIN FEED
+    ════════════════════════ -->
+    <main class="main">
+
+      <!-- Sticky header: "Home" title + sparkle icon + tabs -->
+      <div class="main-header">
+        <div class="main-title-row">
+          <h1>Home</h1>
+          <div class="sparkle-btn">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M9.315 7.584C12.195 3.883 16.695 1.5 21.75 1.5a.75.75 0 0 1 .75.75c0 5.056-2.383 9.555-6.084 12.436A6.75 6.75 0 0 1 9.75 22.5a.75.75 0 0 1-.75-.75v-4.131A15.838 15.838 0 0 1 6.382 15H2.25a.75.75 0 0 1-.75-.75 6.75 6.75 0 0 1 7.815-6.666ZM15 6.75a2.25 2.25 0 1 0 0 4.5 2.25 2.25 0 0 0 0-4.5Z"/>
+              <path d="M5.26 17.242a.75.75 0 1 0-.897-1.203 5.243 5.243 0 0 0-2.05 5.022.75.75 0 0 0 .625.627 5.243 5.243 0 0 0 5.022-2.051.75.75 0 1 0-1.202-.897 3.744 3.744 0 0 1-3.008 1.51c0-1.23.592-2.323 1.51-3.008Z"/>
+            </svg>
+          </div>
+        </div>
+        <div class="tabs">
+          <label class="tab-label" for="tab-fy">For you</label>
+          <label class="tab-label" for="tab-fl">Following</label>
+        </div>
+      </div>
+
+      <!-- Compose / post-tweet section -->
+      <!-- Profile image loaded from assets/profile.png as downloaded by user -->
+      <div class="compose">
+        <img class="avi" src="assets/profile.png" alt="Sibusiso">
+        <div class="compose-body">
+          <textarea class="compose-input" placeholder="What's happening?" rows="2"></textarea>
+          <div class="compose-toolbar">
+            <div class="toolbar-icons">
+              <div class="t-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect width="18" height="18" x="3" y="3" rx="2"/>
+                  <circle cx="9" cy="9" r="2"/>
+                  <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>
+                </svg>
+              </div>
+              <div class="t-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect width="20" height="14" x="2" y="5" rx="2"/>
+                  <path d="M8 5v14M2 10h8M14 10h4v4h-4z"/>
+                </svg>
+              </div>
+              <div class="t-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M3 3v18h18M18 17V9M13 17V5M8 17v-3"/>
+                </svg>
+              </div>
+              <div class="t-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"/>
+                  <path d="M8 13s1.5 2 4 2 4-2 4-2"/>
+                  <line x1="9" x2="9.01" y1="9" y2="9"/>
+                  <line x1="15" x2="15.01" y1="9" y2="9"/>
+                </svg>
+              </div>
+              <div class="t-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+                  <circle cx="12" cy="10" r="3"/>
+                </svg>
+              </div>
+            </div>
+            <button class="tweet-post-btn">Tweet</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- "Show 1 Tweet" banner -->
+      <div class="show-tweet-banner">Show 1 Tweet</div>
+
+      <!-- ============================================================
+           CUSTOM FEATURE 2 — WITH CURSOR (AI-assisted)
+      ============================================================ -->
+
+      <!-- ═══ TWEET 1 — Relebogile Mafere | Choral Music ═══ -->
+      <div class="tweet">
+        <img class="avi" src="assets/relebogile.png" alt="Relebogile Mafere">
+        <div class="tweet-col">
+          <div class="tweet-meta">
+            <span class="tw-name">Relebogile Mafere</span>
+            <svg class="tw-verified" viewBox="0 0 24 24"><path d="M22.25 12c0-1.43-.88-2.67-2.19-3.34.46-1.39.2-2.9-.81-3.91s-2.52-1.27-3.91-.81c-.66-1.31-1.91-2.19-3.34-2.19s-2.67.88-3.33 2.19c-1.4-.46-2.91-.2-3.92.81s-1.26 2.52-.8 3.91c-1.31.67-2.2 1.91-2.2 3.34s.89 2.67 2.2 3.34c-.46 1.39-.21 2.9.8 3.91s2.52 1.26 3.91.81c.67 1.31 1.91 2.19 3.34 2.19s2.68-.88 3.34-2.19c1.39.45 2.9.2 3.91-.81s1.27-2.52.81-3.91c1.31-.67 2.19-1.91 2.19-3.34zm-11.71 4.2L6.8 12.46l1.41-1.42 2.26 2.26 4.8-5.23 1.47 1.36-6.2 6.77z"/></svg>
+            <span class="tw-handle">@relebogile_m</span>
+            <span class="tw-dot">·</span>
+            <span class="tw-time">2h</span>
+            <div class="tw-more"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></div>
+          </div>
+          <div class="tweet-text">
+            There is something deeply spiritual about a perfectly blended choir. When 80 voices lock into a chord and you feel it in your chest — that is not just music, that is transcendence. 🎶<br><br>
+            Choral music is the most democratic art form. Everyone has a voice. Everyone belongs. <a href="#">#ChoralMusic</a> <a href="#">#SAChor</a>
+          </div>
+          <div class="tweet-actions">
+            <div class="act-btn reply"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>48</span></div>
+            <input type="checkbox" class="act-check rt-cb" id="rt-1">
+            <label class="act-btn rt" for="rt-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg><span>203</span></label>
+            <input type="checkbox" class="act-check like-cb" id="lk-1">
+            <label class="act-btn like" for="lk-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span>1.4K</span></label>
+            <div class="act-btn share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ TWEET 2 — Zenande Liwela | Labour Law ═══ -->
+      <div class="tweet">
+        <img class="avi" src="assets/zenande.png" alt="Zenande Liwela">
+        <div class="tweet-col">
+          <div class="tweet-tweet-ctx" style="display:flex;align-items:center;gap:6px;font-size:13px;color:#71767b;margin-bottom:2px;">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/></svg>
+            Labour Law · <a href="#" style="color:#1d9bf0">See more</a>
+          </div>
+          <div class="tweet-meta">
+            <span class="tw-name">Zenande Liwela</span>
+            <svg class="tw-verified" viewBox="0 0 24 24"><path d="M22.25 12c0-1.43-.88-2.67-2.19-3.34.46-1.39.2-2.9-.81-3.91s-2.52-1.27-3.91-.81c-.66-1.31-1.91-2.19-3.34-2.19s-2.67.88-3.33 2.19c-1.4-.46-2.91-.2-3.92.81s-1.26 2.52-.8 3.91c-1.31.67-2.2 1.91-2.2 3.34s.89 2.67 2.2 3.34c-.46 1.39-.21 2.9.8 3.91s2.52 1.26 3.91.81c.67 1.31 1.91 2.19 3.34 2.19s2.68-.88 3.34-2.19c1.39.45 2.9.2 3.91-.81s1.27-2.52.81-3.91c1.31-.67 2.19-1.91 2.19-3.34zm-11.71 4.2L6.8 12.46l1.41-1.42 2.26 2.26 4.8-5.23 1.47 1.36-6.2 6.77z"/></svg>
+            <span class="tw-handle">@zenande_atty</span>
+            <span class="tw-dot">·</span>
+            <span class="tw-time">4h</span>
+            <div class="tw-more"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></div>
+          </div>
+          <div class="tweet-text">
+            As an attorney, I cannot stress this enough — READ YOUR EMPLOYMENT CONTRACT before you sign it.<br><br>
+            Notice periods, restraint of trade clauses, and leave provisions can significantly affect you years down the line. Your rights begin on page one. ⚖️<br><br>
+            <a href="#">#LabourLaw</a> <a href="#">#KnowYourRights</a> <a href="#">#LRA</a>
+          </div>
+          <div class="tweet-actions">
+            <div class="act-btn reply"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>312</span></div>
+            <input type="checkbox" class="act-check rt-cb" id="rt-2">
+            <label class="act-btn rt" for="rt-2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg><span>876</span></label>
+            <input type="checkbox" class="act-check like-cb" id="lk-2">
+            <label class="act-btn like" for="lk-2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span>3.2K</span></label>
+            <div class="act-btn share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ TWEET 3 — Clen Letsoenyo | Data Science & Coding ═══ -->
+      <div class="tweet">
+        <img class="avi" src="assets/clen.png" alt="Clen Letsoenyo">
+        <div class="tweet-col">
+          <div class="tweet-meta">
+            <span class="tw-name">Clen Letsoenyo</span>
+            <svg class="tw-verified" viewBox="0 0 24 24"><path d="M22.25 12c0-1.43-.88-2.67-2.19-3.34.46-1.39.2-2.9-.81-3.91s-2.52-1.27-3.91-.81c-.66-1.31-1.91-2.19-3.34-2.19s-2.67.88-3.33 2.19c-1.4-.46-2.91-.2-3.92.81s-1.26 2.52-.8 3.91c-1.31.67-2.2 1.91-2.2 3.34s.89 2.67 2.2 3.34c-.46 1.39-.21 2.9.8 3.91s2.52 1.26 3.91.81c.67 1.31 1.91 2.19 3.34 2.19s2.68-.88 3.34-2.19c1.39.45 2.9.2 3.91-.81s1.27-2.52.81-3.91c1.31-.67 2.19-1.91 2.19-3.34zm-11.71 4.2L6.8 12.46l1.41-1.42 2.26 2.26 4.8-5.23 1.47 1.36-6.2 6.77z"/></svg>
+            <span class="tw-handle">@clen_dev</span>
+            <span class="tw-dot">·</span>
+            <span class="tw-time">6h</span>
+            <div class="tw-more"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></div>
+          </div>
+          <div class="tweet-text">
+            Hot take: you don't need a degree to become a data scientist. 🔥<br><br>
+            What you need:<br>
+            → Python or R (pick one, master it)<br>
+            → Statistics fundamentals<br>
+            → Real projects in your GitHub<br>
+            → The ability to tell a story with data<br><br>
+            The market pays for skill, not the paper. Start building today. 💻 <a href="#">#DataScience</a> <a href="#">#Coding</a> <a href="#">#TechAfrica</a>
+          </div>
+          <div class="tweet-actions">
+            <div class="act-btn reply"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>541</span></div>
+            <input type="checkbox" class="act-check rt-cb" id="rt-3">
+            <label class="act-btn rt" for="rt-3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg><span>2.1K</span></label>
+            <input type="checkbox" class="act-check like-cb" id="lk-3">
+            <label class="act-btn like" for="lk-3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span>8.7K</span></label>
+            <div class="act-btn share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ TWEET 4 — Vusi Mvulani | Cell Phone Repairs ═══ -->
+      <div class="tweet">
+        <img class="avi" src="assets/vusi.png" alt="Vusi Mvulani">
+        <div class="tweet-col">
+          <div class="tweet-meta">
+            <span class="tw-name">Vusi Mvulani</span>
+            <span class="tw-handle">@vusi_fixphones</span>
+            <span class="tw-dot">·</span>
+            <span class="tw-time">9h</span>
+            <div class="tw-more"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></div>
+          </div>
+          <div class="tweet-text">
+            PSA 📱 — If you crack your screen, DO NOT keep pressing the broken glass. You are pushing shards into the digitiser and turning a R800 screen replacement into a R2500 job.<br><br>
+            First thing to do: put tape over the crack and come see me or any trusted repair shop. Save yourself the money. 🛠️<br><br>
+            <a href="#">#PhoneRepairs</a> <a href="#">#CellPhoneTips</a> <a href="#">#Johannesburg</a>
+          </div>
+          <div class="tweet-actions">
+            <div class="act-btn reply"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>97</span></div>
+            <input type="checkbox" class="act-check rt-cb" id="rt-4">
+            <label class="act-btn rt" for="rt-4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg><span>445</span></label>
+            <input type="checkbox" class="act-check like-cb" id="lk-4">
+            <label class="act-btn like" for="lk-4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span>2K</span></label>
+            <div class="act-btn share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ TWEET 5 — Kamvelihle Bafana | SA Defence Force ═══ -->
+      <div class="tweet">
+        <img class="avi" src="assets/kamvelihle.png" alt="Kamvelihle Bafana">
+        <div class="tweet-col">
+          <div class="tweet-meta">
+            <span class="tw-name">Kamvelihle Bafana</span>
+            <svg class="tw-verified" viewBox="0 0 24 24"><path d="M22.25 12c0-1.43-.88-2.67-2.19-3.34.46-1.39.2-2.9-.81-3.91s-2.52-1.27-3.91-.81c-.66-1.31-1.91-2.19-3.34-2.19s-2.67.88-3.33 2.19c-1.4-.46-2.91-.2-3.92.81s-1.26 2.52-.8 3.91c-1.31.67-2.2 1.91-2.2 3.34s.89 2.67 2.2 3.34c-.46 1.39-.21 2.9.8 3.91s2.52 1.26 3.91.81c.67 1.31 1.91 2.19 3.34 2.19s2.68-.88 3.34-2.19c1.39.45 2.9.2 3.91-.81s1.27-2.52.81-3.91c1.31-.67 2.19-1.91 2.19-3.34zm-11.71 4.2L6.8 12.46l1.41-1.42 2.26 2.26 4.8-5.23 1.47 1.36-6.2 6.77z"/></svg>
+            <span class="tw-handle">@kamvelihle_sadf</span>
+            <span class="tw-dot">·</span>
+            <span class="tw-time">11h</span>
+            <div class="tw-more"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></div>
+          </div>
+          <div class="tweet-text">
+            The South African National Defence Force is one of the most underappreciated institutions in this country. 🇿🇦🫡<br><br>
+            These men and women sacrifice comfort, family time and safety to keep our borders secure and deploy on peacekeeping missions across Africa.<br><br>
+            Next time you see a soldier, say thank you. They deserve it. <a href="#">#SANDF</a> <a href="#">#SouthAfrica</a> <a href="#">#HonourTheUniform</a>
+          </div>
+          <div class="tweet-actions">
+            <div class="act-btn reply"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>189</span></div>
+            <input type="checkbox" class="act-check rt-cb" id="rt-5">
+            <label class="act-btn rt" for="rt-5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg><span>934</span></label>
+            <input type="checkbox" class="act-check like-cb" id="lk-5">
+            <label class="act-btn like" for="lk-5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span>5.6K</span></label>
+            <div class="act-btn share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ TWEET 6 — Moratehi Ntsoele | Shakespeare ═══ -->
+      <div class="tweet">
+        <img class="avi" src="assets/moratehi.png" alt="Moratehi Ntsoele">
+        <div class="tweet-col">
+          <div class="tweet-meta">
+            <span class="tw-name">Moratehi Ntsoele</span>
+            <span class="tw-handle">@moratehi_lit</span>
+            <span class="tw-dot">·</span>
+            <span class="tw-time">14h</span>
+            <div class="tw-more"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></div>
+          </div>
+          <div class="tweet-text">
+            "All the world's a stage, and all the men and women merely players." — Shakespeare, As You Like It<br><br>
+            400 years later and this line still hits differently. Shakespeare didn't write about 16th century England. He wrote about the human condition — grief, ambition, love, betrayal. He wrote about <em>us</em>. 📖<br><br>
+            <a href="#">#Shakespeare</a> <a href="#">#EnglishLiterature</a> <a href="#">#ClassicsNeverDie</a>
+          </div>
+          <div class="tweet-actions">
+            <div class="act-btn reply"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>76</span></div>
+            <input type="checkbox" class="act-check rt-cb" id="rt-6">
+            <label class="act-btn rt" for="rt-6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg><span>312</span></label>
+            <input type="checkbox" class="act-check like-cb" id="lk-6">
+            <label class="act-btn like" for="lk-6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span>1.9K</span></label>
+            <div class="act-btn share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg></div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- ════════════════════════
+         RIGHT WIDGETS
+    ════════════════════════ -->
+    <aside class="widgets">
+
+      <!-- Search Twitter -->
+      <div class="search-wrap">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+          </svg>
+          <input type="text" placeholder="Search Twitter" aria-label="Search Twitter">
+        </div>
+      </div>
+
+      <!-- Trends for you -->
+      <div class="w-card">
+        <div class="w-card-head">
+          <h2>Trends for you</h2>
+          <div class="w-gear">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+            </svg>
+          </div>
+        </div>
+        <div class="trend-row">
+          <div class="trend-info">
+            <div class="trend-loc">Trending in Kenya</div>
+            <div class="trend-name">#VituKwaGround</div>
+            <div class="trend-count">9,437 Tweets</div>
+          </div>
+          <div class="trend-more"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></div>
+        </div>
+        <div class="trend-row">
+          <div class="trend-info">
+            <div class="trend-loc">Trending in South Africa</div>
+            <div class="trend-name">#SANDF</div>
+            <div class="trend-count">18,204 Tweets</div>
+          </div>
+          <div class="trend-more"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></div>
+        </div>
+        <div class="trend-row">
+          <div class="trend-info">
+            <div class="trend-loc">Trending in South Africa</div>
+            <div class="trend-name">#LabourLaw</div>
+            <div class="trend-count">5,891 Tweets</div>
+          </div>
+          <div class="trend-more"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></div>
+        </div>
+        <div class="trend-row">
+          <div class="trend-info">
+            <div class="trend-loc">Worldwide · Trending</div>
+            <div class="trend-name">#DataScience</div>
+            <div class="trend-count">40K Tweets</div>
+          </div>
+          <div class="trend-more"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></div>
+        </div>
+        <div class="trend-row">
+          <div class="trend-info">
+            <div class="trend-loc">Literature · Trending</div>
+            <div class="trend-name">#Shakespeare</div>
+            <div class="trend-count">12,300 Tweets</div>
+          </div>
+          <div class="trend-more"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></div>
+        </div>
+        <a class="w-show-more" href="#">Show more</a>
+      </div>
+
+      <!-- ============================================================
+           CUSTOM FEATURE 3 — WITH CURSOR (AI-assisted)
+      ============================================================ -->
+
+      <!-- Who to follow -->
+      <div class="w-card">
+        <div class="w-card-head"><h2>Who to follow</h2></div>
+
+        <input type="checkbox" class="follow-cb" id="fc1">
+        <label class="follow-row" for="fc1">
+          <img class="avi" src="assets/relebogile.png" alt="Relebogile">
+          <div class="follow-info">
+            <div class="follow-name">Relebogile Mafere</div>
+            <div class="follow-handle">@relebogile_m</div>
+          </div>
+          <span class="follow-label">Follow</span>
+        </label>
+
+        <input type="checkbox" class="follow-cb" id="fc2">
+        <label class="follow-row" for="fc2">
+          <img class="avi" src="assets/clen.png" alt="Clen">
+          <div class="follow-info">
+            <div class="follow-name">
+              Clen Letsoenyo
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="#1d9bf0" style="vertical-align:-3px">
+                <path d="M22.25 12c0-1.43-.88-2.67-2.19-3.34.46-1.39.2-2.9-.81-3.91s-2.52-1.27-3.91-.81c-.66-1.31-1.91-2.19-3.34-2.19s-2.67.88-3.33 2.19c-1.4-.46-2.91-.2-3.92.81s-1.26 2.52-.8 3.91c-1.31.67-2.2 1.91-2.2 3.34s.89 2.67 2.2 3.34c-.46 1.39-.21 2.9.8 3.91s2.52 1.26 3.91.81c.67 1.31 1.91 2.19 3.34 2.19s2.68-.88 3.34-2.19c1.39.45 2.9.2 3.91-.81s1.27-2.52.81-3.91c1.31-.67 2.19-1.91 2.19-3.34zm-11.71 4.2L6.8 12.46l1.41-1.42 2.26 2.26 4.8-5.23 1.47 1.36-6.2 6.77z"/>
+              </svg>
+            </div>
+            <div class="follow-handle">@clen_dev</div>
+          </div>
+          <span class="follow-label">Follow</span>
+        </label>
+
+        <input type="checkbox" class="follow-cb" id="fc3">
+        <label class="follow-row" for="fc3">
+          <img class="avi" src="assets/zenande.png" alt="Zenande">
+          <div class="follow-info">
+            <div class="follow-name">Zenande Liwela</div>
+            <div class="follow-handle">@zenande_atty</div>
+          </div>
+          <span class="follow-label">Follow</span>
+        </label>
+
+        <a class="w-show-more" href="#">Show more</a>
+      </div>
+
+      <!-- Footer links -->
+      <div class="w-footer">
+        <a href="#">Terms of Service</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Cookie Policy</a>
+        <a href="#">Accessibility</a>
+        <a href="#">Ads info</a>
+        <a href="#">More</a><br>
+        © 2022 Twitter, Inc.
+      </div>
+
+      <!-- Messages tab -->
+      <div class="messages-tab">Messages</div>
+
+    </aside>
+
+  </div><!-- /.layout -->
+</body>
+</html>
